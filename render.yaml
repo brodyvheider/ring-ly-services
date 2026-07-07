@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: missed-call-textback
+    runtime: python
+    plan: starter          # $7/mo — stays awake 24/7 (use "free" only for testing)
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn missed_call_textback:app
+    envVars:
+      - key: TWILIO_ACCOUNT_SID
+        sync: false         # Render prompts you to paste this (kept out of the repo)
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.12.4"
